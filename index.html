@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>杏仁搬家公司 · Almond Porters</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;user-select:none}
+body{margin:0;background:#123e39;color:#fffbed;font:15px system-ui,sans-serif;overflow:hidden}
+canvas{display:block;touch-action:none;cursor:grab}
+#splash{display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 65%,#426957,#113434 70%);letter-spacing:.18em}
+#splash b{width:80px;height:64px;border-radius:50%;box-shadow:inset 1px -16px 0 #ffd879;animation:carry 1.3s ease-in-out infinite alternate}
+@keyframes carry{from{transform:rotate(-20deg)}to{transform:rotate(20deg) translateY(-6px)}}
+header,footer{position:fixed;left:0;right:0;pointer-events:none;z-index:1}
+header{top:0;padding:clamp(18px,3vw,42px);background:linear-gradient(#0b282962,transparent);text-shadow:0 2px 6px #142220}
+small{font:bold 10px Georgia;letter-spacing:.34em;color:#ffe2a6}
+h1{font: bold clamp(22px,2.3vw,36px) 'Songti SC',serif;margin:.18em 0;letter-spacing:.09em}
+button,output{color:inherit;background:#102e2bd9;border:1px solid #fff6cd55;border-radius:32px;box-shadow:0 4px 16px #0a211837;letter-spacing:.06em}
+button{float:right;pointer-events:auto;cursor:pointer;font:inherit;padding:10px 18px}
+button:hover{background:#296356}
+footer{bottom:0;text-align:center;padding:44px 0 max(22px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#071f20a6);text-shadow:0 1px 4px #141b14}
+output{display:inline-block;padding:10px 20px;font-weight:600}
+footer div{font-size:13px;margin-top:10px;letter-spacing:.08em}
+#pen{position:fixed;pointer-events:none;z-index:2;width:86px;height:108px;transform:translate(-5px,-102px);filter:drop-shadow(0 3px 3px #31170b66)}
+@media(max-width:600px){body{font-size:13px}footer div{font-size:11px}button{padding:10px 14px}}
+</style>
+  <script type="module" crossorigin src="/almond-porters-web/assets/index-Dtb4_MeA.js"></script>
+</head>
+<body>
+<div id="splash" role="status"><b></b><h2>杏仁搬家公司</h2>小工们正在树根下集合…</div>
+<header><button id="reset">↺　复位</button><small>ALMOND PORTERS</small><h1>杏仁搬家公司</h1></header>
+<footer><output>在月牙尖或凹腰点糖，看看谁来搬</output><div>拖过杏仁洒糖　·　拖空地环视　·　滚轮或双指缩放</div></footer>
+<svg id="pen" viewBox="0 0 86 108" hidden>
+<defs><linearGradient id="gold"><stop stop-color="#d08023"/><stop offset=".4" stop-color="#ffffcb"/><stop offset="1" stop-color="#be682c"/></linearGradient></defs>
+<g transform="translate(5 102) rotate(37)">
+<rect x="-5" y="-121" width="10" height="93" rx="5" fill="#12665c" stroke="#ffe7a2"/>
+<path d="M-2 -40V-116" stroke="#81dbbd" stroke-width="2"/>
+<path d="M-6 -45H6L8 -22H-8Z" fill="url(#gold)"/>
+<path d="M-8 -22Q-11 -11 0 0Q11 -11 8 -22Z" fill="#ee8846" stroke="#ffdf8e"/>
+<path d="M-4 -20L0 -3L2 -19" fill="#fff3ab"/>
+<circle r="4" fill="#fff8cc" stroke="#ffc34a"/>
+</g></svg>
+<!-- GAME-LOADING-BOOT:START -->
+<style data-game-loading>
+#splash{position:fixed;inset:0;z-index:2147483647;transition:opacity .32s ease}
+#splash[data-loading-state="done"]{opacity:0;pointer-events:none}
+#splash [data-loading-progress]{display:flex;align-items:center;gap:10px;width:min(240px,64vw);margin-top:12px}
+#splash [data-loading-progress][hidden]{display:none}
+#splash [data-loading-progress] progress{flex:1;height:6px;accent-color:currentColor}
+#splash [data-loading-percent]{font-style:normal;font-size:12px;letter-spacing:.04em;min-width:3em;text-align:right;font-variant-numeric:tabular-nums;opacity:.88}
+#splash [data-loading-retry]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+#splash [data-loading-retry][hidden]{display:none}
+#splash [data-loading-error]{margin:0;font-size:13px;opacity:.9;letter-spacing:.04em}
+#splash [data-loading-retry-btn]{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#splash [data-loading-retry-btn]:hover{opacity:.82}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script data-game-loading>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el||window.__GAME_LOADING__)return;
+  el.setAttribute('data-loading-state','loading');
+  var textEl=el.querySelector('[data-loading-text]')||el.querySelector('span');
+  if(textEl)textEl.setAttribute('data-loading-text','');
+  var progWrap=el.querySelector('[data-loading-progress]');
+  if(!progWrap){
+    progWrap=document.createElement('div');
+    progWrap.setAttribute('data-loading-progress','');
+    progWrap.hidden=true;
+    progWrap.innerHTML='<progress value="0" max="1" aria-label="加载进度"></progress><em data-loading-percent></em>';
+    el.appendChild(progWrap);
+  }
+  var bar=progWrap.querySelector('progress');
+  var pct=progWrap.querySelector('[data-loading-percent]');
+  var retryWrap=el.querySelector('[data-loading-retry]');
+  if(!retryWrap){
+    retryWrap=document.createElement('div');
+    retryWrap.setAttribute('data-loading-retry','');
+    retryWrap.hidden=true;
+    retryWrap.innerHTML='<p data-loading-error></p><button type="button" data-loading-retry-btn>重新加载</button>';
+    el.appendChild(retryWrap);
+  }
+  var errEl=retryWrap.querySelector('[data-loading-error]');
+  var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
+  if(retryBtn){retryBtn.onclick=function(){location.reload();};}
+  var state='loading';
+  var STALL_MS=45000;
+  var slowMsg='加载耗时较长，可点击重试';
+  var slowTimer=0;
+  var lastRatio=-1;
+  var lastMsg=textEl?textEl.textContent:'';
+  function clearSlow(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=0;}
+  }
+  function hideSlow(){
+    el.removeAttribute('data-loading-slow');
+    if(errEl&&errEl.textContent===slowMsg)errEl.textContent='';
+    if(state==='loading')retryWrap.hidden=true;
+  }
+  function armSlow(){
+    clearSlow();
+    if(state!=='loading')return;
+    slowTimer=setTimeout(function(){
+      if(state!=='loading')return;
+      el.setAttribute('data-loading-slow','true');
+      if(errEl&&!errEl.textContent)errEl.textContent=slowMsg;
+      retryWrap.hidden=false;
+    },STALL_MS);
+  }
+  function bumpSlow(){
+    hideSlow();
+    armSlow();
+  }
+  armSlow();
+  function cleanup(){
+    clearSlow();
+    window.removeEventListener('error',onErr,true);
+    window.removeEventListener('unhandledrejection',onRej);
+  }
+  function fail(msg){
+    if(state==='done')return;
+    state='error';
+    cleanup();
+    el.removeAttribute('data-loading-slow');
+    el.setAttribute('data-loading-state','error');
+    if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
+    retryWrap.hidden=false;
+  }
+  function onErr(e){
+    if(state!=='loading')return;
+    var t=e&&e.target;
+    if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet'))){
+      fail('核心资源加载失败，请检查网络后重试');
+      return;
+    }
+    if(e&&e.error){fail('游戏启动异常，请点击重新加载');}
+  }
+  function onRej(){
+    if(state!=='loading')return;
+    fail('资源初始化失败，请点击重新加载');
+  }
+  window.addEventListener('error',onErr,true);
+  window.addEventListener('unhandledrejection',onRej);
+  window.__GAME_LOADING__={
+    getState:function(){return state;},
+    setMessage:function(msg){
+      if(state!=='loading'||!msg)return;
+      var s=String(msg);
+      if(textEl)textEl.textContent=s;
+      if(s!==lastMsg){lastMsg=s;bumpSlow();}
+    },
+    setProgress:function(loaded,total,msg){
+      if(state!=='loading')return;
+      var advanced=false;
+      if(msg){
+        var s=String(msg);
+        if(textEl)textEl.textContent=s;
+        if(s!==lastMsg){lastMsg=s;lastRatio=-1;advanced=true;}
+      }
+      if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
+        var r=Math.max(0,Math.min(1,loaded/total));
+        progWrap.hidden=false;
+        if(bar)bar.value=r;
+        if(pct)pct.textContent=Math.round(r*100)+'%';
+        if(r>lastRatio){lastRatio=r;advanced=true;}
+      }
+      if(advanced)bumpSlow();
+    },
+    fail:fail,
+    ready:function(){
+      if(state!=='loading')return;
+      state='done';
+      cleanup();
+      var remove=function(){if(el.parentNode)el.parentNode.removeChild(el);};
+      var hide=function(){
+        el.setAttribute('data-loading-state','done');
+        el.addEventListener('transitionend',remove,{once:true});
+        setTimeout(remove,500);
+      };
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(hide);
+      else hide();
+    }
+  };
+})();
+</script>
+<!-- GAME-LOADING-BOOT:END -->
+</body></html>
